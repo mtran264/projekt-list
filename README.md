@@ -1,4 +1,4 @@
-# Projekt List v1.0.0
+# Projekt List v1.0.1
 
 Projekt list is a to-do list based on priority levels, the most important and urgent tasks gets surfaced to the top. 
 
