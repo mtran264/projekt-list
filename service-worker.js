@@ -1,6 +1,6 @@
 // Projekt List service worker: caches the app shell so the app opens and works offline.
 // Bump CACHE_VERSION whenever you release a new version so users get the update.
-const CACHE_VERSION = 'projekt-list-1.0.0';
+const CACHE_VERSION = 'projekt-list-1.0.1';
 
 const ASSETS = [
   './',

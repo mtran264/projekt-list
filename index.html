@@ -164,6 +164,9 @@ input,select,textarea{font-size:16px}
 .install-banner strong{font-family:'Courier Prime',ui-monospace,monospace;font-size:16px}
 .install-banner .dismiss{min-height:44px;padding:0 10px;border:0;background:none;color:var(--accent);font-weight:600;cursor:pointer;align-self:flex-end}
 @media (prefers-reduced-motion:reduce){.install-banner{transition:none}}
+.install-steps{margin:8px 0 0;padding-left:18px;font-size:14px;color:var(--muted)}
+.install-steps li{margin:4px 0}
+.install-banner{max-height:60vh;overflow:auto}
 </style>
 </head>
 <body>
@@ -187,7 +190,7 @@ input,select,textarea{font-size:16px}
   <div id="list"></div>
   <footer class="app-footer">
     <p>Designed by Michael Tran. Fueled by matcha lattes &#127861;</p>
-    <p class="version">Version 1.0.0</p>
+    <p class="version">Version 1.0.1</p>
     <button type="button" id="privacyBtn" class="link-btn">Privacy</button>
   </footer>
 </main>
@@ -288,8 +291,12 @@ input,select,textarea{font-size:16px}
 </section>
 <div id="installBanner" class="install-banner" role="dialog" aria-labelledby="installTitle" aria-live="polite">
   <div>
-    <strong id="installTitle">Keep Projekt List one tap away</strong>
-    <p>Add it to your home screen to open it full screen, like an app. Tap your browser's Share or menu button, then choose Add to Home Screen.</p>
+    <strong id="installTitle">Keep your tasks within reach</strong>
+    <p>Add this app to your home screen so it's always ready when it's time to review, organize, or get things done. Here's how:</p>
+    <ul class="install-steps">
+      <li><strong>iPhone/iPad:</strong> Tap Share &rarr; View More &rarr; Add to Home Screen</li>
+      <li><strong>Android:</strong> Tap Menu (&#8942;) &rarr; Install App or Add to Home Screen</li>
+    </ul>
   </div>
   <button type="button" id="installDismiss" class="dismiss">Got it</button>
 </div>
@@ -573,6 +580,7 @@ function openSheet(sel){
   document.querySelectorAll('.sheet.open').forEach(s => s.classList.remove('open'));
   $(sel).classList.add('open');
   scrim.classList.add('open');
+  updateCounters(); // refresh counters after the form is reset
 }
 function closeSheets(){
   document.querySelectorAll('.sheet.open').forEach(s => s.classList.remove('open'));
